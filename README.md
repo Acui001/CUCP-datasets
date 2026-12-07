@@ -2,47 +2,56 @@
 
 **CUCP: A Chinese User Comment Dataset Focused on Urban Parks**
 
-📌 *Status: Under Review*
----
-📘 中文版说明请见：[README_zh.md](README_zh.md)
-### 🧬 Data Processing Workflow
+*Status: Under review*
 
-The following figure illustrates the main steps involved in constructing the CUCP dataset:
+中文版说明见 [README_zh.md](README_zh.md)。
 
-![CUCP data processing steps for creating the CUCP dataset](CUCP_prosess.png)
+## Dataset described in the revised manuscript
 
----
-#### 🧮 Label Distribution:
+The revised manuscript describes 103,831 Chinese urban park reviews.
+Each review has one sentiment label (Positive or Negative) and one
+experience-aspect label. The two benchmark tasks are binary sentiment
+classification and six-class, single-label experience-aspect classification.
 
 | Sensory Category | Total | Positive | Negative |
-|------------------|--------|----------|----------|
-| Touch            | 23,764 | 18,901   | 4,863    |
-| Vision           | 70,321 | 56,331   | 13,990   |
-| Taste            | 5,741  | 4,340    | 1,401    |
-| Smell            | 1,876  | 1,701    | 175      |
-| Sound            | 2,129  | 1,802    | 327      |
+|------------------|------:|---------:|---------:|
+| Touch | 10,411 | 7,548 | 2,863 |
+| Vision | 76,279 | 61,406 | 14,873 |
+| Taste | 5,488 | 4,158 | 1,330 |
+| Smell | 1,769 | 1,612 | 157 |
+| Sound | 2,014 | 1,712 | 302 |
+| Management & Service (M&S) | 7,870 | 6,639 | 1,231 |
+| **Total** | **103,831** | **83,075** | **20,756** |
 
-This structured labeling makes the CUCP dataset suitable for **multi-class**, **multi-label**, and **binary sentiment** classification tasks.
+## Data processing
 
----
+The reported Transformer benchmarks used the stored review text with
+stopwords retained. Stopword removal is an optional step for
+word-frequency analysis.
 
-### 📂 Current Availability
+## Files currently available
 
-> 🔒 **The full dataset will be publicly released after the paper is accepted.**
+- [demo_CUCP.csv](demo_CUCP.csv) — a small sample illustrating the data format.
+- [all_sensory_labels.npy](all_sensory_labels.npy) — an archived label array.
+- [train_indices.npy](train_indices.npy),
+  [val_indices.npy](val_indices.npy), and
+  [test_indices.npy](test_indices.npy) — archived split-index arrays.
 
-Currently, we have released a small portion of sample data for demonstration and validation purposes.  
-You can find the sample file here: **[demo_CUCP.csv](demo_CUCP.csv)**.
+The archived arrays are currently provided as reference files. Their
+alignment with the row order and six-class labels of the revised
+103,831-review benchmark has not yet been verified.
 
----
+## Data availability and licensing
 
-### 🔗 Repository Link
+The full review text is not currently available through this repository.
+Permission to redistribute the third-party review text has not been
+confirmed. Training code and per-seed outputs are not included in the
+current repository.
 
-The dataset will be fully available at:  
-**https://github.com/Acui001/CUCP-datasets**
+The proposed license for author-created materials eligible for release
+is CC BY 4.0. This proposed license does not cover third-party review
+text or its processed variants.
 
----
+## Contact
 
-### 📮 Contact
-
-For questions or early collaboration inquiries, please contact:  
-📧 acuicuiemail@163.com
+For questions about CUCP, contact acuicuiemail@163.com.
