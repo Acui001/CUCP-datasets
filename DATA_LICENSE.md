@@ -18,7 +18,7 @@ files, when those files are included in a CUCP release:
 | Binary sentiment labels | `utils/cucp_benchmark_splits/all_emotion_labels.npy` |
 | Six-class experience-aspect labels | `utils/cucp_benchmark_splits/all_sensory_labels.npy` |
 | Fixed benchmark partition indices | `utils/cucp_benchmark_splits/train_indices.npy`, `utils/cucp_benchmark_splits/val_indices.npy`, `utils/cucp_benchmark_splits/test_indices.npy` |
-| Label columns in the corpus CSV | The CUCP authors' `情绪极性` and `体验` annotation columns in `data_CUCP.csv`, **not** the `评论` text column or the combined file as a whole |
+| Label columns in the corpus CSV | The CUCP authors' `情绪极性` and `体验` annotation columns in `data_CUCP.csv` and `data_CUCP_no_stopwords.csv`, **not** either `评论` text column or either combined file as a whole |
 
 The benchmark-split arrays contain 103,831 entries in the same row order as
 `data_CUCP.csv`. The three zero-based split-index arrays contain 62,298,
@@ -30,7 +30,7 @@ third-party review text in the same CSV.
 
 This license **does not apply** to:
 
-- The `评论` column of `data_CUCP.csv`: review text collected from Dianping,
+- The `评论` columns of `data_CUCP.csv` and `data_CUCP_no_stopwords.csv`: review text collected from Dianping,
   Ctrip, Xiaohongshu, or other third-party sources, including copies, cleaned
   text, excerpts, and rewritten variants. The CUCP project has permission to
   distribute the text in this release; this notice does not grant downstream

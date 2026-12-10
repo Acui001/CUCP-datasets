@@ -45,7 +45,10 @@ its short example reviews are not a separate downloadable sample dataset.
 
 | Path | Description |
 | --- | --- |
-| [`data_CUCP.csv`](data_CUCP.csv) | 103,831 reviews and their two labels, in the row order used by all arrays and indices. |
+| [`data_CUCP.csv`](data_CUCP.csv) | 103,831 reviews and their two labels, in the row order used by all arrays and indices; this is the benchmark input. |
+| [`data_CUCP_no_stopwords.csv`](data_CUCP_no_stopwords.csv) | Optional Jieba-based stopword-removed text variant; same 103,831 rows, labels, and row order. |
+| [`data_CUCP_no_stopwords.manifest.json`](data_CUCP_no_stopwords.manifest.json) | Source/output hashes, processing settings, and counts for the derived variant. |
+| [`utils/make_stopword_version.py`](utils/make_stopword_version.py) | Script that regenerates the derived variant from `data_CUCP.csv`. |
 | [`utils/cucp_benchmark_splits/all_emotion_labels.npy`](utils/cucp_benchmark_splits/all_emotion_labels.npy) | Sentiment labels in CSV row order. |
 | [`utils/cucp_benchmark_splits/all_sensory_labels.npy`](utils/cucp_benchmark_splits/all_sensory_labels.npy) | Six-class experience-aspect labels in CSV row order. |
 | [`utils/cucp_benchmark_splits/train_indices.npy`](utils/cucp_benchmark_splits/train_indices.npy) | 62,298 zero-based training-row indices. |
@@ -59,6 +62,21 @@ The three partitions do not overlap and together cover all 103,831 rows.
 The two `.npy` label arrays were checked against the corresponding CSV columns
 in row order. Do not sort, deduplicate, or otherwise reorder the CSV before
 applying these indices.
+
+The optional stopword-removed CSV was generated with Jieba 0.42.1 using a
+conservative list of 12 function words defined in `utils/make_stopword_version.py`.
+Negation and sentiment-intensity words such as `不` and `很` were retained.
+Tokens were concatenated without added spaces, and punctuation was retained.
+To regenerate the file from the repository root, run:
+
+```bash
+python utils/make_stopword_version.py --force
+```
+
+Only the review-text column changes; the labels and fixed split indices remain
+aligned. The published benchmark metrics were obtained from `data_CUCP.csv`,
+not from this optional variant. Stopword removal can change meaning, so the
+variant should not be treated as an equivalent evaluation input.
 
 For the public release, two training-partition reviews (data rows 40,868 and
 90,417, counted from one after the header) had `@` account mentions removed.
@@ -96,10 +114,17 @@ defined in the scripts. The code expects locally available pretrained model
 checkpoints under `model/bert-base-chinese/`,
 `model/chinese-electra-base-discriminator/`,
 `model/chinese-roberta-wwm-ext/`, and `model/chinese-xlnet-base/`. **Those model
-files are not included here.** Install the Python dependencies used by the
-scripts, including PyTorch, Transformers, NumPy, pandas, scikit-learn,
-Matplotlib, and Seaborn, in a compatible environment before running them.
-The repository does not include the per-seed output files or trained weights.
+files are not included here.** The pinned Python dependencies are listed in
+[`requirements.txt`](requirements.txt). In the activated CUCP environment,
+install them from the repository root:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+The requirements file selects the PyTorch CUDA 11.8 wheel; use a compatible
+NVIDIA driver and GPU for training. The repository does not include the
+per-seed output files or trained weights.
 
 ## Licensing and citation
 

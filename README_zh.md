@@ -40,7 +40,10 @@ CSV 使用 **GBK 编码**，包含 `评论`、`情绪极性`、`体验` 三列�
 
 | 路径 | 内容 |
 | --- | --- |
-| [`data_CUCP.csv`](data_CUCP.csv) | 103,831 条评论及两种标签；行顺序与数组、索引一致。 |
+| [`data_CUCP.csv`](data_CUCP.csv) | 103,831 条评论及两种标签；行顺序与数组、索引一致；论文基准实验使用此文件。 |
+| [`data_CUCP_no_stopwords.csv`](data_CUCP_no_stopwords.csv) | 可选的 Jieba 去停用词文本版本；103,831 行、标签和行顺序不变。 |
+| [`data_CUCP_no_stopwords.manifest.json`](data_CUCP_no_stopwords.manifest.json) | 衍生版本的来源与输出哈希、处理参数和计数。 |
+| [`utils/make_stopword_version.py`](utils/make_stopword_version.py) | 从 `data_CUCP.csv` 重新生成去停用词版本的脚本。 |
 | [`utils/cucp_benchmark_splits/all_emotion_labels.npy`](utils/cucp_benchmark_splits/all_emotion_labels.npy) | 与 CSV 逐行对应的情绪标签。 |
 | [`utils/cucp_benchmark_splits/all_sensory_labels.npy`](utils/cucp_benchmark_splits/all_sensory_labels.npy) | 与 CSV 逐行对应的六类体验方面标签。 |
 | [`utils/cucp_benchmark_splits/train_indices.npy`](utils/cucp_benchmark_splits/train_indices.npy) | 62,298 个训练集行索引，从 0 开始。 |
@@ -52,6 +55,18 @@ CSV 使用 **GBK 编码**，包含 `评论`、`情绪极性`、`体验` 三列�
 索引指向 CSV **表头后的数据行**。三个划分互不重叠，合计覆盖 103,831 行；两个
 `.npy` 标签数组已与 CSV 对应列逐行核对。使用固定划分前，不要对 CSV 排序、去重或
 调整行顺序。
+
+可选的去停用词版本使用 Jieba 0.42.1，并按脚本中列出的 12 个常见虚词
+处理；保留“不”“很”等影响情感含义的词。处理后直接拼接词元，不额外插入空格，
+也保留标点。从仓库根目录重新生成：
+
+```bash
+python utils/make_stopword_version.py --force
+```
+
+此版本只改变评论文本，标签和固定划分索引仍逐行对应。论文中的基准结果使用
+`data_CUCP.csv`，**没有**使用去停用词版本；去停用词可能改变语义，不能把两版
+视为完全等价的评估输入。
 
 公开版对训练集中的两条评论（表头后从 1 开始计数的数据行 40,868 和 90,417）
 删除了 `@` 账号提及。没有删除记录或修改标签，固定划分索引保持不变。
@@ -86,8 +101,14 @@ python utils/run_experiments.py --csv data_CUCP.csv --seeds 42 --experiment bert
 脚本定义了八个模型与任务组合，使用 `42`、`52`、`62`、`72`、`82` 五个随机种子。
 运行前需自行准备本地预训练模型目录：`model/bert-base-chinese/`、
 `model/chinese-electra-base-discriminator/`、`model/chinese-roberta-wwm-ext/`、
-`model/chinese-xlnet-base/`。**本目录没有附带这些模型文件。**还需在兼容环境中安装
-PyTorch、Transformers、NumPy、pandas、scikit-learn、Matplotlib、Seaborn 等依赖。
+`model/chinese-xlnet-base/`。**本目录没有附带这些模型文件。**Python 依赖版本见
+[`requirements.txt`](requirements.txt)。激活 CUCP 环境后，在仓库根目录执行：
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+该文件指定 PyTorch CUDA 11.8 安装包；训练时需使用兼容的 NVIDIA 驱动和显卡。
 本目录未附带各随机种子的实验输出或训练后权重。
 
 ## 许可与引用
