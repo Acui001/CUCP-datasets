@@ -25,8 +25,7 @@ split files does not automatically extend to third-party review text.
 The CSV is **GBK-encoded** and has three columns: `评论` (review text), `情绪极性`
 (sentiment: `0` negative, `1` positive), and `体验` (experience aspect). The six
 values in `体验` are `视觉`, `触觉`, `味觉`, `嗅觉`, `听觉`, and `服务`;
-`服务` corresponds to Management & Service. These are the labels actually stored
-in this release; `中性` is not an experience-aspect label in this CSV.
+`服务` corresponds to Management & Service.
 
 ## Collection and processing overview
 
