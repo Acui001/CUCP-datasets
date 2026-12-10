@@ -72,11 +72,10 @@ aligned. The published benchmark metrics were obtained from `data_CUCP.csv`,
 not from this optional variant. Stopword removal can change meaning, so the
 variant should not be treated as an equivalent evaluation input.
 
-For the public release, two training-partition reviews (data rows 40,868 and
-90,417, counted from one after the header) had `@` account mentions removed.
-No records or labels were removed, and all split indices remain unchanged.
-The reported model runs used the text before these two release redactions;
-retraining on the released CSV may therefore differ slightly.
+The released review text was screened for potentially identifying content.
+The record count, labels, and fixed split indices are unchanged. The reported
+model runs used an earlier text snapshot, so retraining on the released CSV
+may give slightly different results.
 
 To load the data with Python:
 
