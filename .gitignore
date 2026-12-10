@@ -1,0 +1,16 @@
+# Local editor and Python artifacts
+.idea/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local environments and generated model/output files
+.venv/
+venv/
+model/
+*.pth
+*.pt
+
+# Operating-system files
+.DS_Store
+Thumbs.db
