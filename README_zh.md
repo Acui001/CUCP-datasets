@@ -42,8 +42,6 @@ CSV 使用 **GBK 编码**，包含 `评论`、`情绪极性`、`体验` 三列�
 | --- | --- |
 | [`data_CUCP.csv`](data_CUCP.csv) | 103,831 条评论及两种标签；行顺序与数组、索引一致；论文基准实验使用此文件。 |
 | [`data_CUCP_no_stopwords.csv`](data_CUCP_no_stopwords.csv) | 可选的 Jieba 去停用词文本版本；103,831 行、标签和行顺序不变。 |
-| [`data_CUCP_no_stopwords.manifest.json`](data_CUCP_no_stopwords.manifest.json) | 衍生版本的来源与输出哈希、处理参数和计数。 |
-| [`utils/make_stopword_version.py`](utils/make_stopword_version.py) | 从 `data_CUCP.csv` 重新生成去停用词版本的脚本。 |
 | [`utils/cucp_benchmark_splits/all_emotion_labels.npy`](utils/cucp_benchmark_splits/all_emotion_labels.npy) | 与 CSV 逐行对应的情绪标签。 |
 | [`utils/cucp_benchmark_splits/all_sensory_labels.npy`](utils/cucp_benchmark_splits/all_sensory_labels.npy) | 与 CSV 逐行对应的六类体验方面标签。 |
 | [`utils/cucp_benchmark_splits/train_indices.npy`](utils/cucp_benchmark_splits/train_indices.npy) | 62,298 个训练集行索引，从 0 开始。 |
@@ -56,13 +54,10 @@ CSV 使用 **GBK 编码**，包含 `评论`、`情绪极性`、`体验` 三列�
 `.npy` 标签数组已与 CSV 对应列逐行核对。使用固定划分前，不要对 CSV 排序、去重或
 调整行顺序。
 
-可选的去停用词版本使用 Jieba 0.42.1，并按脚本中列出的 12 个常见虚词
-处理；保留“不”“很”等影响情感含义的词。处理后直接拼接词元，不额外插入空格，
-也保留标点。从仓库根目录重新生成：
-
-```bash
-python utils/make_stopword_version.py --force
-```
+可选的去停用词版本使用 Jieba 0.42.1，去除以下 12 个常见虚词：
+“一”“一个”“上”“也”“了”“和”“在”“就”“我”“是”“的”“都”。
+保留“不”“很”等影响情感含义的词。处理后直接拼接词元，不额外插入空格，
+也保留标点。
 
 此版本只改变评论文本，标签和固定划分索引仍逐行对应。论文中的基准结果使用
 `data_CUCP.csv`，**没有**使用去停用词版本；去停用词可能改变语义，不能把两版

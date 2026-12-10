@@ -47,8 +47,6 @@ its short example reviews are not a separate downloadable sample dataset.
 | --- | --- |
 | [`data_CUCP.csv`](data_CUCP.csv) | 103,831 reviews and their two labels, in the row order used by all arrays and indices; this is the benchmark input. |
 | [`data_CUCP_no_stopwords.csv`](data_CUCP_no_stopwords.csv) | Optional Jieba-based stopword-removed text variant; same 103,831 rows, labels, and row order. |
-| [`data_CUCP_no_stopwords.manifest.json`](data_CUCP_no_stopwords.manifest.json) | Source/output hashes, processing settings, and counts for the derived variant. |
-| [`utils/make_stopword_version.py`](utils/make_stopword_version.py) | Script that regenerates the derived variant from `data_CUCP.csv`. |
 | [`utils/cucp_benchmark_splits/all_emotion_labels.npy`](utils/cucp_benchmark_splits/all_emotion_labels.npy) | Sentiment labels in CSV row order. |
 | [`utils/cucp_benchmark_splits/all_sensory_labels.npy`](utils/cucp_benchmark_splits/all_sensory_labels.npy) | Six-class experience-aspect labels in CSV row order. |
 | [`utils/cucp_benchmark_splits/train_indices.npy`](utils/cucp_benchmark_splits/train_indices.npy) | 62,298 zero-based training-row indices. |
@@ -63,15 +61,11 @@ The two `.npy` label arrays were checked against the corresponding CSV columns
 in row order. Do not sort, deduplicate, or otherwise reorder the CSV before
 applying these indices.
 
-The optional stopword-removed CSV was generated with Jieba 0.42.1 using a
-conservative list of 12 function words defined in `utils/make_stopword_version.py`.
-Negation and sentiment-intensity words such as `不` and `很` were retained.
-Tokens were concatenated without added spaces, and punctuation was retained.
-To regenerate the file from the repository root, run:
-
-```bash
-python utils/make_stopword_version.py --force
-```
+The optional stopword-removed CSV was generated with Jieba 0.42.1 by
+removing these 12 function words: `一`, `一个`, `上`, `也`, `了`, `和`, `在`,
+`就`, `我`, `是`, `的`, and `都`. Negation and sentiment-intensity words such
+as `不` and `很` were retained. Tokens were concatenated without added spaces,
+and punctuation was retained.
 
 Only the review-text column changes; the labels and fixed split indices remain
 aligned. The published benchmark metrics were obtained from `data_CUCP.csv`,
